@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Мой Трекер</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --accent: #38bdf8;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #4ade80;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            padding-bottom: 40px;
+        }
+        header {
+            position: sticky; top: 0; background: var(--bg-color); z-index: 10;
+            padding: 15px 15px 5px 15px; border-bottom: 1px solid #334155;
+        }
+        
+        /* Переключатель НЕДЕЛЬ */
+        .week-container {
+            display: flex; gap: 10px; margin-bottom: 12px;
+        }
+        .week-btn {
+            flex: 1; background: #1e293b; border: 1px solid #475569; color: var(--text-muted);
+            padding: 8px; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 0.9rem;
+        }
+        .week-btn.active { border-color: var(--accent); color: var(--accent); background: #38bdf810; }
+
+        /* Горизонтальный скролл дней недели */
+        .days-container {
+            display: flex; overflow-x: auto; gap: 10px; padding-bottom: 10px;
+            scrollbar-width: none;
+        }
+        .days-container::-webkit-scrollbar { display: none; }
+        .day-btn {
+            background: var(--card-bg); border: 1px solid #334155; color: var(--text);
+            padding: 10px 20px; border-radius: 12px; font-weight: bold; cursor: pointer; flex-shrink: 0;
+        }
+        .day-btn.active { background: var(--accent); color: var(--bg-color); border-color: var(--accent); }
+        
+        /* Переключатель ТРЕНИРОВКА / ПИТАНИЕ */
+        .toggle-container {
+            display: flex; background: var(--card-bg); padding: 4px; border-radius: 10px; margin-top: 10px;
+        }
+        .toggle-btn {
+            flex: 1; background: transparent; border: none; color: var(--text-muted);
+            padding: 10px; font-weight: bold; border-radius: 8px; cursor: pointer;
+        }
+        .toggle-btn.active { background: var(--bg-color); color: var(--text); }
+
+        /* Контент */
+        main { padding: 20px 15px; }
+        .section-title { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 15px; }
+        
+        /* Крупные карточки-чекбоксы */
+        .task-card {
+            background: var(--card-bg); padding: 16px; border-radius: 14px; margin-bottom: 12px;
+            display: flex; align-items: center; justify-content: space-between;
+            border: 1px solid #334155; transition: all 0.2s ease; cursor: pointer;
+        }
+        .task-info { flex: 1; padding-right: 15px; }
+        .task-title { font-size: 1.05rem; font-weight: 600; margin-bottom: 4px; }
+        .task-desc { font-size: 0.85rem; color: var(--text-muted); }
+        .checkbox-view {
+            width: 24px; height: 24px; border: 2px solid #475569; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        /* Стили при выполнении */
+        .task-card.checked { border-color: var(--success); background: #14532d30; }
+        .task-card.checked .checkbox-view { border-color: var(--success); background: var(--success); }
+        .task-card.checked .checkbox-view::after {
+            content: "✓"; color: var(--bg-color); font-weight: bold; font-size: 14px;
+        }
+        .task-card.checked .task-title { text-decoration: line-through; color: var(--text-muted); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="week-container">
+            <button class="week-btn active" data-week="1">Неделя 1</button>
+            <button class="week-btn" data-week="2">Неделя 2</button>
+        </div>
+        <div class="days-container" id="daysContainer">
+            <button class="day-btn active" data-day="Пн">Пн</button>
+            <button class="day-btn" data-day="Вт">Вт</button>
+            <button class="day-btn" data-day="Чт">Чт</button>
+            <button class="day-btn" data-day="Пт">Пт</button>
+        </div>
+        <div class="toggle-container">
+            <button class="toggle-btn active" id="btnTrain">Тренировка</button>
+            <button class="toggle-btn" id="btnDiet">Питание</button>
+        </div>
+    </header>
+
+    <main>
+        <h2 class="section-title" id="sectionTitle">План на день</h2>
+        <div id="contentList"></div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
